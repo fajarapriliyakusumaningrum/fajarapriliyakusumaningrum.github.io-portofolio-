@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Personal Web</title>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    /* Scroll behavior & offset */
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+    body{
+      background-color: #EEA5A6;
+    }
+
+    /* Skill hover */
+    .skill-box {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .skill-box:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      background: linear-gradient(45deg, #261FB3, #F75270);
+      color: #fff;
+    }
+
+    /* Navbar Styling */
+    .navbar-nav .nav-link {
+      position: relative;
+      color: #000;
+      transition: color 0.3s ease;
+    }
+
+    .navbar-nav .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 4px;
+      background-color: #EEA5A6;
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: black;
+    }
+
+    .navbar-nav .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Home Styling */
+    .btn-selengkapnya:hover{
+      transform: translateY(-5px) scale(1.05);
+    }
+    .btn-selengkapnya{
+      background: linear-gradient(20deg, #8E7AB5, #B784B7, #E493B3);
+      color: white;
+    }
+    .nav{
+      background: linear-gradient(20deg, #8E7AB5, #B784B7, #E493B3);
+    }
+
+    /* Pendidikan */
+    .edu-card {
+    transition: 0.3s ease;
+}
+
+.edu-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+    /* Contact styling */
+   /* BIG CARD */
+  .contact-big-card {
+    max-width: 900px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    margin-bottom: 60px; /* Jarak dari footer */
+  }
+
+  /* SMALL CARDS */
+  .small-contact-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    height: 150px;                 /* Sama tinggi semua */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+  }
+
+  .small-contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+  }
+
+  /* BUTTON */
+  .btn-contact-me {
+    padding: 14px 40px;
+    background: #25D366;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 50px;
+    display: inline-block;
+    font-size: 1.1rem;
+    transition: 0.3s ease;
+    text-decoration: none;
+    width: 80%;               /* Lebar tombol */
+    max-width: 350px;
+  }
+
+  .btn-contact-me:hover {
+    background: #1eb85a;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  }
+  .contact-card:hover {
+    transform: translateY(-6px);
+    transition: 0.3s ease;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.contact-card {
+     background: rgba(255, 255, 255, 0.3); /* Transparan */
+    backdrop-filter: blur(4px); /* Efek blur elegan */
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    transition: 0.3s ease;
+}
+.btn-wa {
+    display: inline-block;
+    background: linear-gradient(45deg, #261FB3, #F75270);
+    border: none;
+    border-radius: 30px;
+    padding: 12px 20px;
+    color: white;
+    text-decoration: none;
+    margin-top: 10px;   /* Tambahkan jarak ke atas */
+    margin-bottom: 10px; /* Tambahkan jarak ke bawah */
+    transition: 0.3s ease;
+}
+
+.btn-wa:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+/* Project Styling */
+/* CARD PROJECT STYLE */
+.project-card {
+    border-radius: 18px;
+    overflow: hidden;
+    transition: 0.35s ease;
+    border: none;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+/* Hover effect */
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.18);
+}
+
+/* Image styling */
+.project-card img {
+    height: 250px;
+    object-fit: cover;
+    transition: 0.4s ease;
+}
+
+/* Zoom image saat hover */
+.project-card:hover img {
+    transform: scale(1.06);
+}
+
+/* Title */
+.project-card .card-title {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* Button style */
+.project-card .btn-primary {
+    background: linear-gradient(45deg, #7b2ff7, #f107a3);
+    border: none;
+    transition: 0.3s ease;
+    padding: 6px 16px;
+}
+
+.project-card .btn-primary:hover {
+    background: linear-gradient(45deg, #5d16cb, #c40582);
+    transform: translateY(-3px);
+}
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary fixed-top nav">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-dark" href="#">
+        <img src="https://i.pinimg.com/736x/2b/46/6c/2b466c3a237d2920c4bb6b0823b69512.jpg" alt="logo" width="40" height="40" class="me-2 rounded-circle">
+        Apriliyaajaa_
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse text-center" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item fw-bold"><a class="nav-link" href="#">Home</a></li>
+          <li class="nav-item fw-bold"><a class="nav-link" href="#about">About Me</a></li>
+          <li class="nav-item fw-bold"><a class="nav-link" href="#riwayat-pendidikan">Riwayat Pendidikan</a></li>
+          <li class="nav-item fw-bold"><a class="nav-link" href="#keahlian">Keahlian</a></li>
+          <li class="nav-item fw-bold"><a class="nav-link" href="#projects">Project</a></li>
+          <li class="nav-item fw-bold"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Banner -->
+  <section class="mt-5 pt-3">
+    <div data-aos="fade-up" class="container py-5 fade-in">
+      <div class="card border-0 bg-light p-4 rounded-5 shadow-sm nav">
+        <div class="card-body">
+          <div class="row align-items-center">
+            <div class="col-md-6">
+              <h5 class="text-muted">Selamat datang di Personal Website</h5>
+              <h1 class="fw-bold text-dark">Fajar Apriliya Kusumaningrum</h1>
+              <p class="mb-0">Siswa Jurusan Rekayasa Perangkat Lunak</p>
+              <p class="fw-light">SMK Negeri 8 Jember</p>
+
+              <!-- Button -->
+               <a href="#about" class="btn btn-lg text-white fw-bold btn-selengkapnya" style="background: linear-gradient(45deg, #261FB3, #F75270); border: none; border-radius: 30px; padding: 5px 20px; margin-bottom: 15px;">Selengkapnya</a>
+            </div>
+            <div class="col-md-6 text-center">
+              <img src="foto2.jpg" class="img-fluid shadow rounded-5 w-50" alt="Foto Profile">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- About Me -->
+   <section id="about" class="mt-3 pt-2">
+    <div data-aos="fade-up" class="container py-4 fade-in">
+      <div class="card border-0 bg-light p-4 rounded-5 shadow-sm nav">
+        <div class="card-body">
+          <div class="row align-items-center">
+
+            <div class="col-md-6">
+              <img src="foto1.jpg" class="img-fluid shadow rounded-5 w-50" alt="Foto Profile" style="max-width: 280px;">
+            </div>
+
+            <div class="col-md-6 text-center">
+              <h1 class="fw-bold text-light">Halo! Aku Fajar Apriliya</h1>
+              <p class="mb-0 text-light">Aku seorang pelajar di SMKN 8 Jember jurusan RPL. Disini aku belajar web development. Website ini aku buat untuk menambah pengalaman dan pengetahuan. Aku cukup menguasai bahasa pemrograman HTML, CSS, Bootstrap dan sedikit menguasai JavaScript.</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Riwayat Pendidikan & Keahlian -->
+  <section id="riwayat-pendidikan" class="my-5">
+    <div class="container">
+      <div class="row g-4">
+        
+        <!-- Riwayat Pendidikan -->
+        <div data-aos="fade-right" class="col-md-6 fade-in">
+  <div class="card rounded-4 border-warning shadow-sm h-100">
+    <div class="card-body py-4">
+      <h3 class="mb-4 text-warning"><i class="bi bi-mortarboard-fill me-2"></i>Riwayat Pendidikan</h3>
+
+      <!-- CARD 1 -->
+      <div class="card mb-3 shadow-sm edu-card">
+        <div class="card-body d-flex align-items-center">
+          <i class="bi bi-building me-3 text-primary fs-3"></i>
+          <div>
+            <h5 class="mb-1">SMKN 8 Jember</h5>
+            <p class="mb-1">Rekayasa Perangkat Lunak</p>
+            <small class="text-muted">2024 - sekarang</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="card mb-3 shadow-sm edu-card">
+        <div class="card-body d-flex align-items-center">
+          <i class="bi bi-book-half me-3 text-success fs-3"></i>
+          <div>
+            <h5 class="mb-1">SMPN 1 Balung</h5>
+            <small class="text-muted">2021 - 2024</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="card shadow-sm edu-card">
+        <div class="card-body d-flex align-items-center">
+          <i class="bi bi-pencil-square me-3 text-danger fs-3"></i>
+          <div>
+            <h5 class="mb-1">SDN Karangduren 1</h5>
+            <small class="text-muted">2015 - 2021</small>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+        <!-- Keahlian -->
+        <div id="keahlian" class="col-md-6 fade-in">
+          <div data-aos="fade-left" class="card rounded-4 border-primary shadow-sm h-100">
+            <div class="card-body p-4">
+              <h3 class="mb-4 text-primary"><i class="bi bi-lightning-charge-fill me-2"></i>Keahlian</h3>
+              <div class="alert alert-primary d-flex align-items-center skill-box">
+                <i class="bi bi-code-slash me-2 fs-5"></i> HTML
+              </div>
+              <div class="alert alert-primary d-flex align-items-center skill-box">
+                <i class="bi bi-braces-asterisk me-2 fs-5"></i> CSS
+              </div>
+              <div class="alert alert-primary d-flex align-items-center skill-box">
+                <i class="bi bi-filetype-js me-2 fs-5"></i> JavaScript
+              </div>
+              <div class="alert alert-primary d-flex align-items-center skill-box">
+                <i class="bi bi-bootstrap-fill me-2 fs-5"></i> Bootstrap
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project -->
+  <section id="projects" class="my-5">
+  <div class="container">
+    <h2 data-aos="zoom-in" class="text-center fw-bold mb-4">My Projects</h2>
+
+    <div class="row g-4">
+
+      <!-- Project 1 -->
+      <div data-aos="fade-right" class="col-md-6">
+        <div class="card project-card shadow-sm">
+          <img src="https://i.pinimg.com/736x/63/dd/b3/63ddb36d34bc17dd7fecbabcb7904135.jpg" class="card-img-top" alt="Project">
+          <div class="card-body">
+            <h5 class="card-title">Kedai Kopi — Website Landing Page</h5>
+            <p class="card-text text-muted">Website landing page modern untuk kedai kopi, dilengkapi menu, galeri, dan desain UI yang clean. Dibuat menggunakan HTML, CSS, dan Bootstrap.</p>
+            <a href=" https://fajarapriliyakusumaningrum.github.io/fajarapriliyakusumaningrum.github.io-kedai-kopi-/" class="btn btn-primary btn-sm">View Detail</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div data-aos="fade-left" class="col-md-6">
+        <div class="card project-card shadow-sm">
+          <img src="https://i.pinimg.com/1200x/d7/34/dc/d734dc1ee685b280589f50123470ccf7.jpg" class="card-img-top" alt="Project">
+          <div class="card-body">
+            <h5 class="card-title">Vylyn Café — Website Pemesanan Café</h5>
+            <p class="card-text text-muted">Website café interaktif dengan fitur halaman menu, contact, dan desain aesthetic. Dibangun menggunakan HTML, CSS, Bootstrap, dan animasi ringan.</p>
+            <a href=" https://fajarapriliyakusumaningrum.github.io/fajarapriliyakusumaningrum.github.io-Vylyn_Cafe-/" class="btn btn-primary btn-sm">View Detail</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact-section py-5">
+    <div data-aos="zoom-in" class="container">
+
+        <!-- CARD BESAR -->
+        <div class="card shadow-lg p-4 mx-auto" style="max-width: 900px; border-radius: 20px; background: linear-gradient(20deg, #8E7AB5, #B784B7, #E493B3);">
+
+            <!-- JUDUL -->
+            <h2 class="text-center fw-bold mb-4" style="font-family: 'Georgia', serif;">
+                Contact Me
+            </h2>
+
+            <!-- ROW 1 BARIS SMALL CARDS -->
+            <div class="row g-4">
+
+                <!-- PHONE -->
+                <div class="col-md-3 col-6">
+                    <div class="card contact-card h-100 text-center p-3 rounded-4">
+                        <div class="card-body">
+                            <i class="fa-solid fa-phone fa-2x mb-2"></i>
+                            <h6 class="fw-bold mb-1">Phone</h6>
+                            <p class="text-muted small">0858-9516-5758</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WHATSAPP -->
+                <div class="col-md-3 col-6">
+                    <div class="card contact-card h-100 text-center p-3 rounded-4">
+                        <div class="card-body">
+                            <i class="fa-brands fa-whatsapp fa-2x mb-2"></i>
+                            <h6 class="fw-bold mb-1">WhatsApp</h6>
+                            <p class="text-muted small">+62 858-9516-5758</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EMAIL -->
+                <div class="col-md-3 col-6">
+                    <div class="card contact-card h-100 text-center p-3 rounded-4">
+                        <div class="card-body">
+                            <i class="fa-solid fa-envelope fa-2x mb-2"></i>
+                            <h6 class="fw-bold mb-1">Email</h6>
+                            <p class="text-muted small">apriliyaaja35@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ALAMAT -->
+                <div class="col-md-3 col-6">
+                    <div class="card contact-card h-100 text-center p-3 rounded-4">
+                        <div class="card-body">
+                            <i class="fa-solid fa-location-dot fa-2x mb-2"></i>
+                            <h6 class="fw-bold mb-1">Alamat</h6>
+                            <p class="text-muted small">Jln. Umbulsari, Karangduren, Balung</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- BUTTON -->
+            <div class="text-center mt-4">
+                <a href="https://wa.me/6285895165758" target="_blank"
+                    class="btn-wa w-50 py-3 rounded-4 fw-semibold fs-5">
+                    <i class="fa-brands fa-whatsapp"></i> Hubungi Saya
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-center text-white py-3">
+    <p class="mb-0"> © 2025 Fajar Apriliya — All Rights Reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script> <!-- Ini memanggil file JS dari CDN AOS (Animate On Scroll).-->
+    <script>
+        AOS.init({ //mengaktifkan library AOS dan ikuti peraturan yang diberikan
+            duration: 1000, // durasi animasi dalam ms
+            // once: true      // animasi cuma sekali muncul
+            });
+    </script>
+</body>
+
+</html>
